@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Médiathèque</title>
+    <title>Médiathèque - MédiA'Tout</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="/public/style/main.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
@@ -17,9 +17,9 @@
 <!-- En-tête -->
 <header class="bg-white">
     <nav class="container mx-auto px-4 py-6 flex items-center justify-between">
-        <a href="/" class="text-2xl font-semibold text-gray-800">Médiathèque</a>
+        <a href="/" class="text-2xl font-semibold text-gray-800">MédiA'Tout</a>
         <ul class="space-x-4 flex">
-            <li><a href="/catalogue/all" class="text-gray-600 hover:text-gray-800">Parcourir les ressources</a></li>
+            <li><a href="/catalogue/liste" class="text-gray-600 hover:text-gray-800">Parcourir les ressources</a></li>
             <li><a href="/horaires" class="text-gray-600 hover:text-gray-800">Horaires</a></li>
             <li><a href="/about" class="text-gray-600 hover:text-gray-800">A Propos</a></li>
             <li>

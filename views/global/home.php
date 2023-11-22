@@ -7,7 +7,7 @@
                 <h1 class="text-5xl font-bold text-white mb-6">Bienvenue à la médiathèque</h1>
                 <p class="text-xl text-white">Découvrez notre vaste collection de livres, films et musique.</p>
                 <div class="mt-8">
-                    <a href="/catalogue/all"
+                    <a href="/catalogue/liste"
                        class="bg-white text-indigo-600 hover:bg-indigo-600 hover:text-white font-bold py-3 px-6 rounded-full">
                         Parcourir les ressources
                     </a>
@@ -49,16 +49,6 @@
                     </div>
                 </div>
             </a>
-
-            <div class="hidden lg:block self-center cursor-pointer w-fit" v-if="ressources.length > 0">
-                <!-- On ajoute un événement au clic sur le SVG. -->
-                <svg @click="getRessources()" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                     stroke-width="1.5" stroke="currentColor" class="w-16 h-16">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                          d="M4.5 12h15m0 0l-6.75-6.75M19.5 12l-6.75 6.75"/>
-                </svg>
-            </div>
-
         </div>
     </main>
 </section>

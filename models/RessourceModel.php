@@ -48,4 +48,12 @@ class RessourceModel extends SQL
         $stmt->execute([$limit]);
         return $stmt->fetchAll(\PDO::FETCH_OBJ);
     }
+
+    public function getRessourceComments($id)
+    {
+        $sql = 'SELECT datecom, descriptioncom, prenomemprunteur, nomemprunteur FROM commentaire INNER JOIN emprunteur ON commentaire.idemprunteur = emprunteur.idemprunteur WHERE idressource = ? ORDER BY datecom DESC';
+        $stmt = parent::getPdo()->prepare($sql);
+        $stmt->execute([$id]);
+        return $stmt->fetchAll(\PDO::FETCH_OBJ);
+    }
 }

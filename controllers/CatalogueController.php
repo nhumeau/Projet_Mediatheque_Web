@@ -6,6 +6,8 @@ use controllers\base\WebController;
 use models\ExemplaireModel;
 use models\RessourceModel;
 use models\CategorieModel;
+use models\EmprunterModel;
+use models\AuteurModel;
 use utils\Template;
 
 class CatalogueController extends WebController
@@ -14,12 +16,16 @@ class CatalogueController extends WebController
     private RessourceModel $ressourceModel;
     private ExemplaireModel $exemplaireModel;
     private CategorieModel $categorieModel;
+    private EmprunterModel $emprunterModel;
+    private AuteurModel $auteurModel;
 
     function __construct()
     {
         $this->ressourceModel = new RessourceModel();
         $this->exemplaireModel = new ExemplaireModel();
         $this->categorieModel = new CategorieModel();
+        $this->emprunterModel = new EmprunterModel();
+        $this->auteurModel = new AuteurModel();
     }
 
     /**
@@ -27,24 +33,25 @@ class CatalogueController extends WebController
      * @param string $type
      * @return string
      */
-    function liste(string $type): string
+    function liste(): string
     {
-        $categories = $this->categorieModel->getAllCategories();
-        if ($type == "all") {
-            // Récupération de l'ensemble du catalogue
-            $catalogue = $this->ressourceModel->getAll();
-
-            // Affichage de la page à l'utilisateur
-            return Template::render("views/catalogue/liste.php", array("titre" => "Ensemble du catalogue", "type" => $type, "catalogue" => $catalogue, "categories" => $categories));
-        } else {
-            $categorie = $this->ressourceModel->getCategory(intval($type));
-            if ($categorie) {
-                $catalogue = $this->ressourceModel->getRessourceByCategory(intval($type));
-                return Template::render("views/catalogue/liste.php", array("titre" => "Ensemble du catalogue", "type" => $type, "catalogue" => $catalogue, "categories" => $categories));
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $tableau = array();
+            $checkboxes = isset($_POST['checkbox_categories']) ? $_POST['checkbox_categories'] : array();
+            foreach ($checkboxes as $value) {
+                array_push($tableau, $value);
             }
-            // Les autres types de ressources ne sont pas encore implémentés.
-            return $this->redirect("/");
+
+            var_dump($tableau);
+            die;
         }
+        $categories = $this->categorieModel->getAllCategories();
+
+        // Récupération de l'ensemble du catalogue
+        $catalogue = $this->ressourceModel->getAll();
+
+        // Affichage de la page à l'utilisateur
+        return Template::render("views/catalogue/liste.php", array("titre" => "Ensemble du catalogue", "catalogue" => $catalogue, "categories" => $categories));
     }
 
     /**
@@ -61,6 +68,9 @@ class CatalogueController extends WebController
             $this->redirect("/");
         }
 
+        $auteur = $this->auteurModel->getOne($ressource->idAuteur);
+        $ressource->auteur = $auteur->libelleAuteur;
+
         // Récupération des exemplaires de la ressource
         $exemplaires = $this->exemplaireModel->getByRessource($id);
         $exemplaire = null;
@@ -71,7 +81,14 @@ class CatalogueController extends WebController
             $exemplaire = $exemplaires[0];
         }
 
+        $commentaires = $this->ressourceModel->getRessourceComments($id);
 
-        return Template::render("views/catalogue/detail.php", array("ressource" => $ressource, "exemplaire" => $exemplaire));
+        if (isset($_SESSION['LOGIN'])) {
+            $publier = $this->emprunterModel->ifEmprunt($_SESSION['LOGIN']->idemprunteur, $id);
+        } else {
+            $publier = false;
+        }
+
+        return Template::render("views/catalogue/detail.php", array("ressource" => $ressource, "exemplaire" => $exemplaire, "commentaires" => $commentaires, "publier" => $publier));
     }
 }

@@ -1,4 +1,4 @@
-<div class="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-[calc(100vh-136px)] lg:py-0 container">
+<div class="flex flex-col items-center justify-center px-6 py-8 my-16 mx-auto md:h-[calc(100vh-136px)] lg:py-0 container">
 
     <div class="flex flex-wrap">
         <!-- Colonne de gauche -->
@@ -33,31 +33,37 @@
                 <form class="max-w-sm" method="post" action="/signup">
                     <div class="mb-4">
                         <label for="nom" class="block text-gray-800 font-semibold mb-2">Nom</label>
-                        <input type="text" id="nom" name="nom"
+                        <input type="text" id="nom" name="nom" required
                                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500">
                     </div>
 
                     <div class="mb-4">
                         <label for="prenom" class="block text-gray-800 font-semibold mb-2">Prénom</label>
-                        <input type="text" id="prenom" name="prenom"
+                        <input type="text" id="prenom" name="prenom" required
                                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500">
                     </div>
 
                     <div class="mb-4">
                         <label for="telephone" class="block text-gray-800 font-semibold mb-2">Numéro de Téléphone</label>
-                        <input type="tel" id="telephone" name="telephone"
+                        <input type="tel" id="telephone" name="telephone" maxlength="10" required
+                               class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="datenaiss" class="block text-gray-800 font-semibold mb-2">Date de Naissance</label>
+                        <input type="date" id="datenaiss" name="datenaiss" max="<?= date('Y-m-d') ?>" required
                                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500">
                     </div>
 
                     <div class="mb-4">
                         <label for="email" class="block text-gray-800 font-semibold mb-2">Email</label>
-                        <input type="email" id="email" name="email"
+                        <input type="email" id="email" name="email" required
                                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500">
                     </div>
 
                     <div class="mb-4">
                         <label for="password" class="block text-gray-800 font-semibold mb-2">Mot de passe</label>
-                        <input type="password" id="password" name="password"
+                        <input type="password" id="password" name="password" required
                                class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500">
                     </div>
 

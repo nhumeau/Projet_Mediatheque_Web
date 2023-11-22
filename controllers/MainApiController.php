@@ -42,9 +42,13 @@ class MainApiController extends ApiController
     function getUserData()
     {
         $userData = $this->emprunteurModel->getUserData();
+        $empruntsData = $this->emprunterModel->getEmpruntsHistory($_SESSION['LOGIN']->idemprunteur);
         header('Content-disposition: attachment; filename=mydata.json');
         header('Content-type: application/json');
-        echo json_encode($userData);
+        $data = array();
+        $data["Profil"] = $userData;
+        $data["Historique"] = $empruntsData;
+        echo json_encode($data);
     }
 
     /**

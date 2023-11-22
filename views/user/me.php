@@ -29,7 +29,7 @@
 
         <!-- Colonne de droite -->
         <div class="w-full md:w-2/3 px-4 mt-6 md:mt-0">
-            <h1 class="text-3xl font-bold text-gray-900 mb-2">Mes emprunts</h1>
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Mes emprunts en cours</h1>
 
             <?php if (!$emprunts) { ?>
                 <!-- Message si aucun emprunt -->

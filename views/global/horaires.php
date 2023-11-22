@@ -1,6 +1,6 @@
 <div class="container mx-auto py-8 min-h-[calc(100vh-136px)]">
     <div class="bg-white shadow-lg rounded-lg px-6 py-4 max-w-xl m-auto">
-        <h1 class="text-3xl font-bold text-gray-900 mb-4">Horaires d'ouverture</h1>
+        <h1 class="text-3xl font-bold text-gray-900 mb-4"><i class="fas fa-clock"></i>     Horaires d'ouverture</h1>
 
         <div class="flex flex-col justify-between">
 

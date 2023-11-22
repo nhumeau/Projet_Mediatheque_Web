@@ -66,6 +66,35 @@ class EmprunterModel extends SQL
         }
     }
 
+    public function getEmpruntsHistory($idemprunteur): bool|array
+    {
+        try {
+            $sql = 'SELECT * FROM emprunter LEFT JOIN ressource ON emprunter.idressource = ressource.idressource LEFT JOIN categorie ON categorie.idcategorie = ressource.idcategorie WHERE idemprunteur = ?';
+            $stmt = parent::getPdo()->prepare($sql);
+            $stmt->execute([$idemprunteur]);
+            return $stmt->fetchAll(\PDO::FETCH_OBJ);
+        } catch (\PDOException $e) {
+            return false;
+        }
+    }
+
+    public function ifEmprunt($idemprunteur, $idressource): bool
+    {
+        try {
+            $sql = 'SELECT idressource, idemprunteur FROM emprunter WHERE idemprunteur = ? AND idressource = ?';
+            $stmt = parent::getPdo()->prepare($sql);
+            $stmt->execute([$idemprunteur, $idressource]);
+
+            if (count($stmt->fetchAll(\PDO::FETCH_ASSOC)) > 0) {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (\PDOException $e) {
+            return false;
+        }
+    }
+
     /**
      * Retourne les 5 ressources les plus empruntées.
      * @return array|false

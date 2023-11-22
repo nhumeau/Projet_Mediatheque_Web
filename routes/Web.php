@@ -53,11 +53,13 @@ class Web
 
             // Action d'emprunt d'une ressource.
             Route::Add('/catalogue/emprunter', [$user, 'emprunter']);
+
+            Route::Add('/catalogue/commentaire', [$user, 'poster']);
         }
 
         // Route permettant l'accès au catalogue.
         Route::Add('/catalogue/detail/{id}', [$catalogue, 'detail']);
-        Route::Add('/catalogue/{type}', [$catalogue, 'liste']);
+        Route::Add('/catalogue/liste', [$catalogue, 'liste']);
     }
 }
 

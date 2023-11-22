@@ -32,7 +32,7 @@ class EmprunteurModel extends SQL
 
         $sql = 'SELECT * FROM emprunteur WHERE emailemprunteur = ?';
         $stmt = parent::getPdo()->prepare($sql);
-        $stmt->execute([$email]);
+        $stmt->execute([mb_strtolower($email)]);
         $user = $stmt->fetch(\PDO::FETCH_OBJ);
 
         if ($user == null) {
@@ -51,6 +51,10 @@ class EmprunteurModel extends SQL
             return 4;
         }
 
+        if ($user->validationcompte > 4 || intval($user->validationcompte) < 0) {
+            return $user->validationcompte;
+        }
+
         if (password_verify($password, $user->motpasseemprunteur)) {
             SessionHelpers::login($user);
             return 0;
@@ -59,10 +63,11 @@ class EmprunteurModel extends SQL
         return 1;
     }
 
-    public function creerEmprenteur(mixed $email, mixed $password, mixed $nom, mixed $prenom, mixed $telephone): bool
+    public function creerEmprenteur(mixed $email, mixed $password, mixed $nom, mixed $prenom, mixed $telephone, mixed $datenaiss): bool
     {
         // Création du hash du mot de passe (pour le stockage en base de données)
         $password_hash = password_hash($password, PASSWORD_DEFAULT);
+        $datenaiss = date('Y-m-d', strtotime($datenaiss));
         $config = include("configs.php");
 
         try {
@@ -76,15 +81,15 @@ class EmprunteurModel extends SQL
             // 4 : Compte supprimé
 
             $UUID = TokenHelpers::guidv4(); // Génération d'un UUID v4, qui sera utilisé pour la validation du compte
-            $sql = 'INSERT INTO emprunteur (emailemprunteur, motpasseemprunteur, nomemprunteur, prenomemprunteur, telportable, datenaissance, validationcompte, validationtoken) VALUES (?, ?, ?, ?, ?, NOW(), 0, ?)';
+            $sql = 'INSERT INTO emprunteur (emailemprunteur, motpasseemprunteur, nomemprunteur, prenomemprunteur, telportable, datenaissance, validationcompte, validationtoken) VALUES (?, ?, ?, ?, ?, ?, 0, ?)';
             $stmt = parent::getPdo()->prepare($sql);
-            $result = $stmt->execute([$email, $password_hash, $nom, $prenom, $telephone, $UUID]);
+            $result = $stmt->execute([mb_strtolower($email), $password_hash, ucfirst(mb_strtolower(htmlspecialchars(strip_tags($nom)))), ucfirst(mb_strtolower(htmlspecialchars(strip_tags($prenom)))), $telephone, $datenaiss, $UUID]);
 
             if ($result) {
                 // Envoi d'un email de validation du compte
                 // On utilise la fonction sendEmail de la classe EmailUtils
                 // L'email contient un lien vers la page de validation du compte, avec l'UUID généré précédemment
-                EmailUtils::sendEmail($email, "Bienvenue $nom", "newAccount", array("url" => $config["URL_VALIDATION"] . $UUID));
+                EmailUtils::sendEmail(mb_strtolower($email), "Bienvenue " . ucfirst(mb_strtolower(htmlspecialchars(strip_tags($nom)))), "newAccount", array("url" => $config["URL_VALIDATION"] . $UUID));
             }
 
             return true;
@@ -111,6 +116,24 @@ class EmprunteurModel extends SQL
             // On retourne l'utilisateur
             return $user;
         }, $all);
+    }
+
+    public function verify(mixed $email, mixed $password): bool
+    {
+        $sql = 'SELECT * FROM emprunteur WHERE emailemprunteur = ?';
+        $stmt = parent::getPdo()->prepare($sql);
+        $stmt->execute([mb_strtolower($email)]);
+        $user = $stmt->fetch(\PDO::FETCH_OBJ);
+
+        if ($user == null) {
+            return false;
+        }
+
+        if (password_verify($password, $user->motpasseemprunteur)) {
+            return true;
+        }
+
+        return false;
     }
 
     public function getUserData()
@@ -166,21 +189,21 @@ class EmprunteurModel extends SQL
     {
         $sql = 'UPDATE emprunteur SET nomemprunteur = ? WHERE idemprunteur = ?';
         $stmt = parent::getPdo()->prepare($sql);
-        $stmt->execute([$nom, $_SESSION['LOGIN']->idemprunteur]);
+        $stmt->execute([ucfirst(mb_strtolower(htmlspecialchars(strip_tags($nom)))), $_SESSION['LOGIN']->idemprunteur]);
     }
 
     public function updatePrenom($prenom)
     {
         $sql = 'UPDATE emprunteur SET prenomemprunteur = ? WHERE idemprunteur = ?';
         $stmt = parent::getPdo()->prepare($sql);
-        $stmt->execute([$prenom, $_SESSION['LOGIN']->idemprunteur]);
+        $stmt->execute([ucfirst(mb_strtolower(htmlspecialchars(strip_tags($prenom)))), $_SESSION['LOGIN']->idemprunteur]);
     }
 
     public function updateEmail($email)
     {
         $sql = 'UPDATE emprunteur SET emailemprunteur = ? WHERE idemprunteur = ?';
         $stmt = parent::getPdo()->prepare($sql);
-        $stmt->execute([$email, $_SESSION['LOGIN']->idemprunteur]);
+        $stmt->execute([mb_strtolower($email), $_SESSION['LOGIN']->idemprunteur]);
     }
 
     public function updateTelephone($tel)
@@ -195,5 +218,12 @@ class EmprunteurModel extends SQL
         $sql = 'UPDATE emprunteur SET motpasseemprunteur = ? WHERE idemprunteur = ?';
         $stmt = parent::getPdo()->prepare($sql);
         $stmt->execute([password_hash($password, PASSWORD_DEFAULT), $_SESSION['LOGIN']->idemprunteur]);
+    }
+
+    public function incrementNbEmprunts()
+    {
+        $sql = 'UPDATE emprunteur SET nbemprunts = nbemprunts + 1 WHERE idemprunteur = ?';
+        $stmt = parent::getPdo()->prepare($sql);
+        $stmt->execute([$_SESSION['LOGIN']->idemprunteur]);
     }
 }
