@@ -8,6 +8,7 @@ use models\RessourceModel;
 use models\CategorieModel;
 use models\EmprunterModel;
 use models\AuteurModel;
+use models\EmprunteurModel;
 use utils\Template;
 
 class CatalogueController extends WebController
@@ -18,6 +19,7 @@ class CatalogueController extends WebController
     private CategorieModel $categorieModel;
     private EmprunterModel $emprunterModel;
     private AuteurModel $auteurModel;
+    private EmprunteurModel $emprunteurModel;
 
     function __construct()
     {
@@ -26,6 +28,7 @@ class CatalogueController extends WebController
         $this->categorieModel = new CategorieModel();
         $this->emprunterModel = new EmprunterModel();
         $this->auteurModel = new AuteurModel();
+        $this->emprunteurModel = new EmprunteurModel();
     }
 
     /**
@@ -61,6 +64,8 @@ class CatalogueController extends WebController
      */
     function detail(int $id): string
     {
+        $nbEmprunts = $this->emprunteurModel->getUserNbEmprunts();
+        $_SESSION['LOGIN']->nbemprunts = $nbEmprunts->nbemprunts;
         // Récupération de la ressource
         $ressource = $this->ressourceModel->getOne($id);
 

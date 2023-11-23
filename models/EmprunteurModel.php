@@ -144,6 +144,14 @@ class EmprunteurModel extends SQL
         return $stmt->fetch(\PDO::FETCH_OBJ);
     }
 
+    public function getUserNbEmprunts()
+    {
+        $sql = 'SELECT nbemprunts FROM emprunteur WHERE idemprunteur = ?';
+        $stmt = SQL::getPdo()->prepare($sql);
+        $stmt->execute([$_SESSION['LOGIN']->idemprunteur]);
+        return $stmt->fetch(\PDO::FETCH_OBJ);
+    }
+
     public function validateAccount($uuid): bool
     {
         try {

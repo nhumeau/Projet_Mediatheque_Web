@@ -148,6 +148,9 @@ class UserController extends WebController
         // La variable contient les informations de l'utilisateur présent en base de données.
         $user = SessionHelpers::getConnected();
 
+        $nbEmprunts = $this->emprunteur->getUserNbEmprunts();
+        $_SESSION['LOGIN']->nbemprunts = $nbEmprunts->nbemprunts;
+
         // Récupération des emprunts de l'utilisateur
         $emprunts = $this->emprunter->getEmprunts($user->idemprunteur);
         $retards = $this->emprunter->getRetards($user->idemprunteur);
